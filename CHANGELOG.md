@@ -2,6 +2,15 @@
 
 All notable changes to `volto-cinematic-blocks` will be documented in this file.
 
+## [1.3.0] - 2026-12-08
+
+### Features
+
+- **Pill Buttons (`pillButtons`) (`src/components/PillButtons/*`, `src/theme/main.less`, `src/index.js`):**
+  - Added the **Pill Buttons** block registered under the `cinematic` group with a `tagSVG` icon, rendering a responsive flex-wrap cluster of pill-shaped links via Volto's `UniversalLink` (supporting internal Plone items, external URLs, `openInNewTab` with `target="_blank" rel="noopener noreferrer"`, and WCAG 2.1 AA `:focus-visible` outlines).
+  - Implemented a 3-fieldset sidebar schema (`Buttons` via `object_list` with label, URL `object_browser`, `openInNewTab`, and optional per-button color overrides; `Layout & Spacing` with `align`, `size`, `gapX`, and `gapY`; `Colors & Style` with `outline`/`soft`/`solid` variants and block default + hover colors) with `react-intl` `defineMessages` strings.
+  - Styled pills using CSS custom properties (`--pill-bg`, `--pill-border`, `--pill-color`, `--pill-hover-bg`, `--pill-hover-border`, `--pill-hover-color`) with dark-mode support, non-navigating Edit mode live preview and empty-state placeholder, and Vitest unit tests (`View.test.jsx`).
+
 ## [1.2.0] - 2026-10-29
 
 ### Features & Layout Enhancements

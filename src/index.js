@@ -8,6 +8,7 @@ import horizontalSVG from '@plone/volto/icons/horizontal.svg';
 import zoomSVG from '@plone/volto/icons/zoom.svg';
 import openingSVG from '@plone/volto/icons/opening.svg';
 import sliderSVG from '@plone/volto/icons/slider.svg';
+import tagSVG from '@plone/volto/icons/tag.svg';
 import { applyStyleWrapperToBlock } from '@eeacms/volto-block-style';
 import './theme/main.less';
 
@@ -45,6 +46,9 @@ import CurtainRevealView from './components/CurtainReveal/View';
 import SliderCrazyEffectsEdit from './components/SliderCrazyEffects/Edit';
 import SliderCrazyEffectsView from './components/SliderCrazyEffects/View';
 
+import PillButtonsEdit from './components/PillButtons/Edit';
+import PillButtonsView from './components/PillButtons/View';
+
 // All cinematic block IDs — used to apply volto-block-style wrapper after registration
 const CINEMATIC_BLOCKS = [
   'cinematicTypewriter',
@@ -58,6 +62,7 @@ const CINEMATIC_BLOCKS = [
   'cinematicSplitScroll',
   'cinematicCurtainReveal',
   'cinematicSlider',
+  'pillButtons',
 ];
 
 const applyConfig = (config) => {
@@ -205,6 +210,19 @@ const applyConfig = (config) => {
     group: 'cinematic',
     view: SliderCrazyEffectsView,
     edit: SliderCrazyEffectsEdit,
+    restricted: false,
+    mostUsed: false,
+    sidebarTab: 1,
+  };
+
+  // 12. Pill Buttons
+  config.blocks.blocksConfig.pillButtons = {
+    id: 'pillButtons',
+    title: 'Pill Buttons',
+    icon: tagSVG,
+    group: 'cinematic',
+    view: PillButtonsView,
+    edit: PillButtonsEdit,
     restricted: false,
     mostUsed: false,
     sidebarTab: 1,
