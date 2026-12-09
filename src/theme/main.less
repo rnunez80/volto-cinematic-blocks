@@ -1453,32 +1453,87 @@ body.content-view-edit {
   --pill-hover-bg: #eef4fb;
   --pill-hover-border: #164e87;
   --pill-hover-color: #0f3a66;
-  --pill-gap-x: 0.75rem;
-  --pill-gap-y: 0.75rem;
+  --pill-gap: 0.75rem;
   width: 100%;
   box-sizing: border-box;
 }
 
-.cinematic-pill-buttons--variant-soft {
-  --pill-bg: #eef4fb;
-  --pill-border: #c5d6eb;
+.cinematic-pill-buttons--emphasis-white-blue,
+.cinematic-pill-buttons__pill--emphasis-white-blue {
+  --pill-bg: #ffffff;
+  --pill-border: #9fb0c7;
   --pill-color: #164e87;
-  --pill-hover-bg: #dce9f8;
+  --pill-hover-bg: #eef4fb;
   --pill-hover-border: #164e87;
   --pill-hover-color: #0f3a66;
 }
 
-.cinematic-pill-buttons--variant-solid {
-  --pill-bg: #164e87;
-  --pill-border: #164e87;
-  --pill-color: #ffffff;
-  --pill-hover-bg: #0f3a66;
-  --pill-hover-border: #0f3a66;
-  --pill-hover-color: #ffffff;
+.cinematic-pill-buttons--emphasis-primary,
+.cinematic-pill-buttons__pill--emphasis-primary {
+  --pill-bg: var(--yc-color-primary, #d92518);
+  --pill-border: var(--yc-color-primary, #d92518);
+  --pill-color: var(--yc-color-white, #ffffff);
+  --pill-hover-bg: #b81e13;
+  --pill-hover-border: #b81e13;
+  --pill-hover-color: var(--yc-color-white, #ffffff);
+}
+
+.cinematic-pill-buttons--emphasis-secondary,
+.cinematic-pill-buttons__pill--emphasis-secondary {
+  --pill-bg: var(--yc-color-dark, #2e3233);
+  --pill-border: var(--yc-color-dark, #2e3233);
+  --pill-color: var(--yc-color-white, #ffffff);
+  --pill-hover-bg: #1a1c1d;
+  --pill-hover-border: #1a1c1d;
+  --pill-hover-color: var(--yc-color-white, #ffffff);
+}
+
+.cinematic-pill-buttons--emphasis-tertiary,
+.cinematic-pill-buttons__pill--emphasis-tertiary {
+  --pill-bg: var(--yc-color-gold, #ffb907);
+  --pill-border: var(--yc-color-gold, #ffb907);
+  --pill-color: var(--yc-color-dark, #2e3233);
+  --pill-hover-bg: #e5a500;
+  --pill-hover-border: #e5a500;
+  --pill-hover-color: var(--yc-color-dark, #2e3233);
+}
+
+.cinematic-pill-buttons--emphasis-positive,
+.cinematic-pill-buttons__pill--emphasis-positive {
+  --pill-bg: #3a7d3d;
+  --pill-border: #3a7d3d;
+  --pill-color: var(--yc-color-white, #ffffff);
+  --pill-hover-bg: #2f6632;
+  --pill-hover-border: #2f6632;
+  --pill-hover-color: var(--yc-color-white, #ffffff);
+}
+
+.cinematic-pill-buttons--emphasis-white,
+.cinematic-pill-buttons__pill--emphasis-white {
+  --pill-bg: var(--yc-color-white, #ffffff);
+  --pill-border: #c6cdd2;
+  --pill-color: var(--yc-color-dark, #2e3233);
+  --pill-hover-bg: var(--yc-color-white, #ffffff);
+  --pill-hover-border: var(--yc-color-primary, #d92518);
+  --pill-hover-color: var(--yc-color-primary, #d92518);
+}
+
+.cinematic-pill-buttons--emphasis-gray,
+.cinematic-pill-buttons__pill--emphasis-gray {
+  --pill-bg: var(--yc-color-gray-100, #f3f4f5);
+  --pill-border: #d1d5db;
+  --pill-color: var(--yc-color-dark, #2e3233);
+  --pill-hover-bg: var(--yc-color-gray-100, #f3f4f5);
+  --pill-hover-border: var(--yc-color-primary, #d92518);
+  --pill-hover-color: var(--yc-color-primary, #d92518);
 }
 
 html.dark .cinematic-pill-buttons,
-body.dark .cinematic-pill-buttons {
+body.dark .cinematic-pill-buttons,
+html.dark .cinematic-pill-buttons--emphasis-white-blue,
+body.dark .cinematic-pill-buttons--emphasis-white-blue,
+html.dark .cinematic-pill-buttons__pill--emphasis-white-blue,
+body.dark .cinematic-pill-buttons__pill--emphasis-white-blue {
   --pill-bg: #0f172a;
   --pill-border: #475569;
   --pill-color: #e2e8f0;
@@ -1487,23 +1542,47 @@ body.dark .cinematic-pill-buttons {
   --pill-hover-color: #ffffff;
 }
 
-html.dark .cinematic-pill-buttons--variant-soft,
-body.dark .cinematic-pill-buttons--variant-soft {
+html.dark .cinematic-pill-buttons--emphasis-secondary,
+body.dark .cinematic-pill-buttons--emphasis-secondary,
+html.dark .cinematic-pill-buttons__pill--emphasis-secondary,
+body.dark .cinematic-pill-buttons__pill--emphasis-secondary {
+  --pill-border: #475569;
+  --pill-hover-border: #94a3b8;
+}
+
+html.dark .cinematic-pill-buttons--emphasis-tertiary,
+body.dark .cinematic-pill-buttons--emphasis-tertiary,
+html.dark .cinematic-pill-buttons__pill--emphasis-tertiary,
+body.dark .cinematic-pill-buttons__pill--emphasis-tertiary {
+  --pill-bg: #d9a416;
+  --pill-border: #e5b324;
+  --pill-color: #111827;
+  --pill-hover-bg: #e5b324;
+  --pill-hover-border: #f0c43d;
+  --pill-hover-color: #0f172a;
+}
+
+html.dark .cinematic-pill-buttons--emphasis-white,
+body.dark .cinematic-pill-buttons--emphasis-white,
+html.dark .cinematic-pill-buttons__pill--emphasis-white,
+body.dark .cinematic-pill-buttons__pill--emphasis-white {
   --pill-bg: #1e293b;
-  --pill-border: #334155;
-  --pill-color: #bfdbfe;
-  --pill-hover-bg: #334155;
-  --pill-hover-border: #93c5fd;
+  --pill-border: #475569;
+  --pill-color: #f8fafc;
+  --pill-hover-bg: #1e293b;
+  --pill-hover-border: var(--yc-color-primary, #d92518);
   --pill-hover-color: #ffffff;
 }
 
-html.dark .cinematic-pill-buttons--variant-solid,
-body.dark .cinematic-pill-buttons--variant-solid {
-  --pill-bg: #2563eb;
-  --pill-border: #2563eb;
-  --pill-color: #ffffff;
-  --pill-hover-bg: #1d4ed8;
-  --pill-hover-border: #93c5fd;
+html.dark .cinematic-pill-buttons--emphasis-gray,
+body.dark .cinematic-pill-buttons--emphasis-gray,
+html.dark .cinematic-pill-buttons__pill--emphasis-gray,
+body.dark .cinematic-pill-buttons__pill--emphasis-gray {
+  --pill-bg: #334155;
+  --pill-border: #475569;
+  --pill-color: #f1f5f9;
+  --pill-hover-bg: #334155;
+  --pill-hover-border: var(--yc-color-primary, #d92518);
   --pill-hover-color: #ffffff;
 }
 
@@ -1511,49 +1590,52 @@ body.dark .cinematic-pill-buttons--variant-solid {
   width: 100%;
 }
 
-.cinematic-pill-buttons__list {
+.cinematic-pill-buttons ul.cinematic-pill-buttons__list {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-start;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  column-gap: var(--pill-gap-x, 0.75rem);
-  row-gap: var(--pill-gap-y, 0.75rem);
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: var(--pill-gap, 0.75rem);
 }
 
-.cinematic-pill-buttons--align-left .cinematic-pill-buttons__list {
+.cinematic-pill-buttons--align-left ul.cinematic-pill-buttons__list {
   justify-content: flex-start;
 }
 
-.cinematic-pill-buttons--align-center .cinematic-pill-buttons__list {
+.cinematic-pill-buttons--align-center ul.cinematic-pill-buttons__list {
   justify-content: center;
 }
 
-.cinematic-pill-buttons--align-right .cinematic-pill-buttons__list {
+.cinematic-pill-buttons--align-right ul.cinematic-pill-buttons__list {
   justify-content: flex-end;
 }
 
-.cinematic-pill-buttons__item {
+.cinematic-pill-buttons ul.cinematic-pill-buttons__list > li.cinematic-pill-buttons__item,
+.cinematic-pill-buttons ul.cinematic-pill-buttons__list > li.cinematic-pill-buttons__item:last-child {
   display: inline-flex;
-  margin: 0;
-  padding: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  padding-bottom: 0 !important;
+  line-height: normal !important;
 }
 
-.cinematic-pill-buttons__pill {
+.cinematic-pill-buttons .cinematic-pill-buttons__pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  margin: 0 !important;
   border-radius: 9999px;
   border: 1.5px solid var(--pill-border);
   background-color: var(--pill-bg);
-  color: var(--pill-color);
+  color: var(--pill-color) !important;
   font-size: 0.95rem;
   font-weight: 500;
   line-height: 1.25;
   padding: 0.55rem 1.15rem;
-  text-decoration: none;
+  text-decoration: none !important;
   white-space: nowrap;
   cursor: pointer;
   box-sizing: border-box;
@@ -1565,11 +1647,11 @@ body.dark .cinematic-pill-buttons--variant-solid {
     transform 0.15s ease;
 }
 
-.cinematic-pill-buttons__pill:not(.cinematic-pill-buttons__pill--static):hover {
+.cinematic-pill-buttons .cinematic-pill-buttons__pill:not(.cinematic-pill-buttons__pill--static):hover {
   background-color: var(--pill-hover-bg);
   border-color: var(--pill-hover-border);
-  color: var(--pill-hover-color);
-  text-decoration: none;
+  color: var(--pill-hover-color) !important;
+  text-decoration: none !important;
   transform: translateY(-1px);
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
 }
@@ -1617,7 +1699,7 @@ body.dark .cinematic-pill-buttons__empty {
 }
 
 @media only screen and (max-width: 576px) {
-  .cinematic-pill-buttons__pill {
+  .cinematic-pill-buttons .cinematic-pill-buttons__pill {
     white-space: normal;
     text-align: center;
     max-width: 100%;
@@ -1625,11 +1707,11 @@ body.dark .cinematic-pill-buttons__empty {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cinematic-pill-buttons__pill {
+  .cinematic-pill-buttons .cinematic-pill-buttons__pill {
     transition: none;
   }
 
-  .cinematic-pill-buttons__pill:not(.cinematic-pill-buttons__pill--static):hover {
+  .cinematic-pill-buttons .cinematic-pill-buttons__pill:not(.cinematic-pill-buttons__pill--static):hover {
     transform: none;
   }
 }

@@ -29,14 +29,6 @@ vi.mock('@plone/volto/components', () => ({
   ),
 }));
 
-vi.mock('@plone/volto/registry', () => ({
-  default: {
-    settings: {
-      available_colors: ['#d92518', '#164e87', '#ffffff'],
-    },
-  },
-}));
-
 vi.mock('react-intl', () => ({
   defineMessages: (messages) => messages,
   useIntl: () => ({
@@ -59,14 +51,13 @@ describe('PillButtons View', () => {
     expect(editHtml).toContain('Add pill buttons in the sidebar');
   });
 
-  it('renders wrapping list with alignment, size, variant classes, and gap CSS vars', () => {
+  it('renders wrapping list with alignment, size, emphasis class, and uniform --pill-gap CSS var', () => {
     const html = renderView(
       {
         align: 'center',
         size: 'large',
-        variant: 'soft',
-        gapX: '1rem',
-        gapY: '0.5rem',
+        emphasis: 'primary',
+        gap: '1rem',
         buttons: [{ label: 'Admissions', url: '/admissions' }],
       },
       false,
@@ -74,9 +65,23 @@ describe('PillButtons View', () => {
 
     expect(html).toContain('cinematic-pill-buttons--align-center');
     expect(html).toContain('cinematic-pill-buttons--size-large');
-    expect(html).toContain('cinematic-pill-buttons--variant-soft');
-    expect(html).toContain('--pill-gap-x:1rem');
-    expect(html).toContain('--pill-gap-y:0.5rem');
+    expect(html).toContain('cinematic-pill-buttons--emphasis-primary');
+    expect(html).toContain('--pill-gap:1rem');
+    expect(html).not.toContain('--pill-gap-x');
+    expect(html).not.toContain('--pill-gap-y');
+  });
+
+  it('defaults to white-blue emphasis and falls back to legacy gapX/gapY when gap is unset', () => {
+    const html = renderView(
+      {
+        gapX: '1.5rem',
+        buttons: [{ label: 'Careers', url: '/careers' }],
+      },
+      false,
+    );
+
+    expect(html).toContain('cinematic-pill-buttons--emphasis-white-blue');
+    expect(html).toContain('--pill-gap:1.5rem');
   });
 
   it('passes item for object_browser links, href for strings, openInNewTab/rel, and static span when url is absent', () => {
@@ -125,53 +130,34 @@ describe('PillButtons View', () => {
     expect(html).not.toContain('<a ');
   });
 
-  it('emits block-level and per-button color CSS variables only when overridden', () => {
-    const defaultHtml = renderView(
+  it('applies per-button emphasis class only when overridden and emits no explicit color variables', () => {
+    const html = renderView(
       {
-        buttons: [{ label: 'Default Pill', url: '/default' }],
-      },
-      false,
-    );
-
-    expect(defaultHtml).not.toContain('--pill-bg');
-    expect(defaultHtml).not.toContain('--pill-border');
-    expect(defaultHtml).not.toContain('--pill-color');
-    expect(defaultHtml).not.toContain('--pill-hover-bg');
-
-    const customHtml = renderView(
-      {
-        backgroundColor: '#f8fafc',
-        borderColor: '#94a3b8',
-        textColor: '#0f172a',
-        hoverBackgroundColor: '#e2e8f0',
-        hoverBorderColor: '#334155',
-        hoverTextColor: '#000000',
+        emphasis: 'white-blue',
         buttons: [
           { label: 'Defaulted Pill', url: '/one' },
-          {
-            label: 'Custom Pill',
-            url: '/two',
-            backgroundColor: '#d92518',
-            borderColor: '#b91c1c',
-            textColor: '#ffffff',
-          },
+          { label: 'Featured Pill', url: '/two', emphasis: 'tertiary' },
         ],
       },
       false,
     );
 
-    expect(customHtml).toContain('--pill-bg:#f8fafc');
-    expect(customHtml).toContain('--pill-hover-bg:#e2e8f0');
-    expect(customHtml).toContain('--pill-hover-border:#334155');
-    expect(customHtml).toContain('--pill-hover-color:#000000');
-    expect(customHtml).toContain('--pill-bg:#d92518');
-    expect(customHtml).toContain('--pill-border:#b91c1c');
-    expect(customHtml).toContain('--pill-color:#ffffff');
+    expect(html).toContain('cinematic-pill-buttons--emphasis-white-blue');
+    expect(html).toContain(
+      'class="cinematic-pill-buttons__pill">Defaulted Pill</a>',
+    );
+    expect(html).toContain(
+      'class="cinematic-pill-buttons__pill cinematic-pill-buttons__pill--emphasis-tertiary">Featured Pill</a>',
+    );
+    expect(html).not.toContain('--pill-bg');
+    expect(html).not.toContain('--pill-border');
+    expect(html).not.toContain('--pill-color');
+    expect(html).not.toContain('--pill-hover-bg');
   });
 });
 
 describe('PillButtonsSchema', () => {
-  it('exposes Buttons, Layout & Spacing, and Colors & Style fieldsets with expected widgets', () => {
+  it('exposes uniform gap and button emphasis choices without explicit color pickers', () => {
     const schema = PillButtonsSchema({ intl: mockIntl });
 
     expect(schema.fieldsets.map((fs) => fs.title)).toEqual([
@@ -179,17 +165,35 @@ describe('PillButtonsSchema', () => {
       'Layout & Spacing',
       'Colors & Style',
     ]);
+    expect(schema.fieldsets[1].fields).toEqual(['align', 'size', 'gap']);
+    expect(schema.fieldsets[2].fields).toEqual(['emphasis']);
+
     expect(schema.properties.buttons.widget).toBe('object_list');
     expect(schema.properties.buttons.schema.required).toEqual(['label']);
     expect(schema.properties.buttons.schema.properties.url.widget).toBe(
       'object_browser',
     );
-    expect(schema.properties.backgroundColor.widget).toBe('style_simple_color');
-    expect(schema.properties.hoverBackgroundColor.widget).toBe(
-      'style_simple_color',
-    );
+    expect(schema.properties.buttons.schema.fieldsets[0].fields).toEqual([
+      'label',
+      'url',
+      'openInNewTab',
+      'emphasis',
+    ]);
+
     expect(schema.properties.align.default).toBe('left');
     expect(schema.properties.size.default).toBe('default');
-    expect(schema.properties.variant.default).toBe('outline');
+    expect(schema.properties.gap.default).toBe('0.75rem');
+    expect(schema.properties.emphasis.default).toBe('white-blue');
+    expect(schema.properties.emphasis.choices).toEqual([
+      ['white-blue', 'White / Blue'],
+      ['primary', 'Primary'],
+      ['secondary', 'Secondary'],
+      ['tertiary', 'Tertiary'],
+      ['positive', 'Positive'],
+      ['white', 'White'],
+      ['gray', 'Gray'],
+    ]);
+    expect(schema.properties.backgroundColor).toBeUndefined();
+    expect(schema.properties.hoverBackgroundColor).toBeUndefined();
   });
 });

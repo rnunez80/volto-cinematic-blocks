@@ -50,33 +50,19 @@ const PillButtonsView = ({ data, isEditMode, className }) => {
   const buttons = Array.isArray(data?.buttons) ? data.buttons : [];
   const align = data?.align || 'left';
   const size = data?.size || 'default';
-  const variant = data?.variant || 'outline';
-  const gapX = data?.gapX || '0.75rem';
-  const gapY = data?.gapY || '0.75rem';
+  const emphasis = data?.emphasis || 'white-blue';
+  const gap = data?.gap || data?.gapX || data?.gapY || '0.75rem';
 
   const containerClasses = cx(
     'block cinematic-pill-buttons',
     `cinematic-pill-buttons--align-${align}`,
     `cinematic-pill-buttons--size-${size}`,
-    `cinematic-pill-buttons--variant-${variant}`,
+    `cinematic-pill-buttons--emphasis-${emphasis}`,
     className,
   );
 
   const containerStyle = {
-    '--pill-gap-x': gapX,
-    '--pill-gap-y': gapY,
-    ...(data?.backgroundColor ? { '--pill-bg': data.backgroundColor } : {}),
-    ...(data?.borderColor ? { '--pill-border': data.borderColor } : {}),
-    ...(data?.textColor ? { '--pill-color': data.textColor } : {}),
-    ...(data?.hoverBackgroundColor
-      ? { '--pill-hover-bg': data.hoverBackgroundColor }
-      : {}),
-    ...(data?.hoverBorderColor
-      ? { '--pill-hover-border': data.hoverBorderColor }
-      : {}),
-    ...(data?.hoverTextColor
-      ? { '--pill-hover-color': data.hoverTextColor }
-      : {}),
+    '--pill-gap': gap,
   };
 
   if (!buttons.length) {
@@ -109,13 +95,10 @@ const PillButtonsView = ({ data, isEditMode, className }) => {
             if (!label) return null;
 
             const linkProps = extractLinkProps(btn.url);
-            const pillStyle = {
-              ...(btn.backgroundColor
-                ? { '--pill-bg': btn.backgroundColor }
-                : {}),
-              ...(btn.borderColor ? { '--pill-border': btn.borderColor } : {}),
-              ...(btn.textColor ? { '--pill-color': btn.textColor } : {}),
-            };
+            const pillClasses = cx('cinematic-pill-buttons__pill', {
+              [`cinematic-pill-buttons__pill--emphasis-${btn.emphasis}`]:
+                Boolean(btn.emphasis),
+            });
 
             const key = btn['@id'] || `${index}-${btn.label || ''}`;
 
@@ -124,8 +107,7 @@ const PillButtonsView = ({ data, isEditMode, className }) => {
                 {isEditMode ? (
                   <button
                     type="button"
-                    className="cinematic-pill-buttons__pill"
-                    style={pillStyle}
+                    className={pillClasses}
                     onClick={(e) => e.preventDefault()}
                   >
                     {label}
@@ -135,15 +117,16 @@ const PillButtonsView = ({ data, isEditMode, className }) => {
                     {...linkProps}
                     openLinkInNewTab={Boolean(btn.openInNewTab)}
                     rel={btn.openInNewTab ? 'noopener noreferrer' : undefined}
-                    className="cinematic-pill-buttons__pill"
-                    style={pillStyle}
+                    className={pillClasses}
                   >
                     {label}
                   </UniversalLink>
                 ) : (
                   <span
-                    className="cinematic-pill-buttons__pill cinematic-pill-buttons__pill--static"
-                    style={pillStyle}
+                    className={cx(
+                      pillClasses,
+                      'cinematic-pill-buttons__pill--static',
+                    )}
                   >
                     {label}
                   </span>

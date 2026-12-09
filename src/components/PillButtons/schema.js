@@ -1,5 +1,4 @@
 import { defineMessages } from 'react-intl';
-import config from '@plone/volto/registry';
 
 const messages = defineMessages({
   pillButtonsBlock: {
@@ -34,10 +33,6 @@ const messages = defineMessages({
     id: 'pillButtonsItemContentFieldset',
     defaultMessage: 'Content',
   },
-  buttonColorsFieldset: {
-    id: 'pillButtonsItemColorsFieldset',
-    defaultMessage: 'Custom Colors',
-  },
   buttonLabel: {
     id: 'pillButtonsItemLabel',
     defaultMessage: 'Label',
@@ -58,29 +53,13 @@ const messages = defineMessages({
     id: 'pillButtonsItemOpenInNewTab',
     defaultMessage: 'Open in a new tab',
   },
-  itemBackgroundColor: {
-    id: 'pillButtonsItemBgColor',
-    defaultMessage: 'Background Color',
+  itemEmphasis: {
+    id: 'pillButtonsItemEmphasis',
+    defaultMessage: 'Emphasis',
   },
-  itemBackgroundColorDescription: {
-    id: 'pillButtonsItemBgColorDescription',
-    defaultMessage: 'Optional override for the block default background color',
-  },
-  itemBorderColor: {
-    id: 'pillButtonsItemBorderColor',
-    defaultMessage: 'Border Color',
-  },
-  itemBorderColorDescription: {
-    id: 'pillButtonsItemBorderColorDescription',
-    defaultMessage: 'Optional override for the block default border color',
-  },
-  itemTextColor: {
-    id: 'pillButtonsItemTextColor',
-    defaultMessage: 'Text Color',
-  },
-  itemTextColorDescription: {
-    id: 'pillButtonsItemTextColorDescription',
-    defaultMessage: 'Optional override for the block default text color',
+  itemEmphasisDescription: {
+    id: 'pillButtonsItemEmphasisDescription',
+    defaultMessage: 'Optional override for the block emphasis style',
   },
   align: {
     id: 'pillButtonsAlign',
@@ -102,13 +81,9 @@ const messages = defineMessages({
     id: 'pillButtonsSizeLarge',
     defaultMessage: 'Large',
   },
-  gapX: {
-    id: 'pillButtonsGapX',
-    defaultMessage: 'Horizontal Gap',
-  },
-  gapY: {
-    id: 'pillButtonsGapY',
-    defaultMessage: 'Vertical Gap',
+  gap: {
+    id: 'pillButtonsGap',
+    defaultMessage: 'Spacing',
   },
   gapTight: {
     id: 'pillButtonsGapTight',
@@ -130,75 +105,56 @@ const messages = defineMessages({
     id: 'pillButtonsGapExtraLarge',
     defaultMessage: 'Extra Large',
   },
-  variant: {
-    id: 'pillButtonsVariant',
-    defaultMessage: 'Style Variant',
+  emphasis: {
+    id: 'pillButtonsEmphasis',
+    defaultMessage: 'Emphasis',
   },
-  variantOutline: {
-    id: 'pillButtonsVariantOutline',
-    defaultMessage: 'Outline',
+  emphasisDescription: {
+    id: 'pillButtonsEmphasisDescription',
+    defaultMessage: 'Color style preset applied to all pill buttons',
   },
-  variantSoft: {
-    id: 'pillButtonsVariantSoft',
-    defaultMessage: 'Soft',
+  emphasisWhiteBlue: {
+    id: 'pillButtonsEmphasisWhiteBlue',
+    defaultMessage: 'White / Blue',
   },
-  variantSolid: {
-    id: 'pillButtonsVariantSolid',
-    defaultMessage: 'Solid',
+  emphasisPrimary: {
+    id: 'pillButtonsEmphasisPrimary',
+    defaultMessage: 'Primary',
   },
-  backgroundColor: {
-    id: 'pillButtonsBgColor',
-    defaultMessage: 'Background Color',
+  emphasisSecondary: {
+    id: 'pillButtonsEmphasisSecondary',
+    defaultMessage: 'Secondary',
   },
-  backgroundColorDescription: {
-    id: 'pillButtonsBgColorDescription',
-    defaultMessage: 'Default background color for all pill buttons',
+  emphasisTertiary: {
+    id: 'pillButtonsEmphasisTertiary',
+    defaultMessage: 'Tertiary',
   },
-  borderColor: {
-    id: 'pillButtonsBorderColor',
-    defaultMessage: 'Border Color',
+  emphasisPositive: {
+    id: 'pillButtonsEmphasisPositive',
+    defaultMessage: 'Positive',
   },
-  borderColorDescription: {
-    id: 'pillButtonsBorderColorDescription',
-    defaultMessage: 'Default border color for all pill buttons',
+  emphasisWhite: {
+    id: 'pillButtonsEmphasisWhite',
+    defaultMessage: 'White',
   },
-  textColor: {
-    id: 'pillButtonsTextColor',
-    defaultMessage: 'Text Color',
-  },
-  textColorDescription: {
-    id: 'pillButtonsTextColorDescription',
-    defaultMessage: 'Default text color for all pill buttons',
-  },
-  hoverBackgroundColor: {
-    id: 'pillButtonsHoverBgColor',
-    defaultMessage: 'Hover Background Color',
-  },
-  hoverBackgroundColorDescription: {
-    id: 'pillButtonsHoverBgColorDescription',
-    defaultMessage: 'Background color when hovering or focusing a pill button',
-  },
-  hoverBorderColor: {
-    id: 'pillButtonsHoverBorderColor',
-    defaultMessage: 'Hover Border Color',
-  },
-  hoverBorderColorDescription: {
-    id: 'pillButtonsHoverBorderColorDescription',
-    defaultMessage: 'Border color when hovering or focusing a pill button',
-  },
-  hoverTextColor: {
-    id: 'pillButtonsHoverTextColor',
-    defaultMessage: 'Hover Text Color',
-  },
-  hoverTextColorDescription: {
-    id: 'pillButtonsHoverTextColorDescription',
-    defaultMessage: 'Text color when hovering or focusing a pill button',
+  emphasisGray: {
+    id: 'pillButtonsEmphasisGray',
+    defaultMessage: 'Gray',
   },
 });
 
+const getEmphasisChoices = (intl) => [
+  ['white-blue', intl.formatMessage(messages.emphasisWhiteBlue)],
+  ['primary', intl.formatMessage(messages.emphasisPrimary)],
+  ['secondary', intl.formatMessage(messages.emphasisSecondary)],
+  ['tertiary', intl.formatMessage(messages.emphasisTertiary)],
+  ['positive', intl.formatMessage(messages.emphasisPositive)],
+  ['white', intl.formatMessage(messages.emphasisWhite)],
+  ['gray', intl.formatMessage(messages.emphasisGray)],
+];
+
 export const PillButtonItemSchema = (props) => {
   const { intl } = props;
-  const availableColors = config.settings?.available_colors;
 
   return {
     title: intl.formatMessage(messages.buttonItemTitle),
@@ -207,12 +163,7 @@ export const PillButtonItemSchema = (props) => {
       {
         id: 'default',
         title: intl.formatMessage(messages.buttonContentFieldset),
-        fields: ['label', 'url', 'openInNewTab'],
-      },
-      {
-        id: 'colors',
-        title: intl.formatMessage(messages.buttonColorsFieldset),
-        fields: ['backgroundColor', 'borderColor', 'textColor'],
+        fields: ['label', 'url', 'openInNewTab', 'emphasis'],
       },
     ],
     properties: {
@@ -233,28 +184,10 @@ export const PillButtonItemSchema = (props) => {
         type: 'boolean',
         default: false,
       },
-      backgroundColor: {
-        title: intl.formatMessage(messages.itemBackgroundColor),
-        description: intl.formatMessage(
-          messages.itemBackgroundColorDescription,
-        ),
-        type: 'color',
-        widget: 'style_simple_color',
-        available_colors: availableColors,
-      },
-      borderColor: {
-        title: intl.formatMessage(messages.itemBorderColor),
-        description: intl.formatMessage(messages.itemBorderColorDescription),
-        type: 'color',
-        widget: 'style_simple_color',
-        available_colors: availableColors,
-      },
-      textColor: {
-        title: intl.formatMessage(messages.itemTextColor),
-        description: intl.formatMessage(messages.itemTextColorDescription),
-        type: 'color',
-        widget: 'style_simple_color',
-        available_colors: availableColors,
+      emphasis: {
+        title: intl.formatMessage(messages.itemEmphasis),
+        description: intl.formatMessage(messages.itemEmphasisDescription),
+        choices: getEmphasisChoices(intl),
       },
     },
     required: ['label'],
@@ -263,7 +196,6 @@ export const PillButtonItemSchema = (props) => {
 
 export const PillButtonsSchema = (props) => {
   const { intl } = props;
-  const availableColors = config.settings?.available_colors;
 
   const gapChoices = [
     ['0.375rem', intl.formatMessage(messages.gapTight)],
@@ -284,20 +216,12 @@ export const PillButtonsSchema = (props) => {
       {
         id: 'layout',
         title: intl.formatMessage(messages.layoutFieldset),
-        fields: ['align', 'size', 'gapX', 'gapY'],
+        fields: ['align', 'size', 'gap'],
       },
       {
         id: 'colors',
         title: intl.formatMessage(messages.colorsFieldset),
-        fields: [
-          'variant',
-          'backgroundColor',
-          'borderColor',
-          'textColor',
-          'hoverBackgroundColor',
-          'hoverBorderColor',
-          'hoverTextColor',
-        ],
+        fields: ['emphasis'],
       },
     ],
     properties: {
@@ -321,68 +245,16 @@ export const PillButtonsSchema = (props) => {
           ['large', intl.formatMessage(messages.sizeLarge)],
         ],
       },
-      gapX: {
-        title: intl.formatMessage(messages.gapX),
+      gap: {
+        title: intl.formatMessage(messages.gap),
         default: '0.75rem',
         choices: gapChoices,
       },
-      gapY: {
-        title: intl.formatMessage(messages.gapY),
-        default: '0.75rem',
-        choices: gapChoices,
-      },
-      variant: {
-        title: intl.formatMessage(messages.variant),
-        default: 'outline',
-        choices: [
-          ['outline', intl.formatMessage(messages.variantOutline)],
-          ['soft', intl.formatMessage(messages.variantSoft)],
-          ['solid', intl.formatMessage(messages.variantSolid)],
-        ],
-      },
-      backgroundColor: {
-        title: intl.formatMessage(messages.backgroundColor),
-        description: intl.formatMessage(messages.backgroundColorDescription),
-        type: 'color',
-        widget: 'style_simple_color',
-        available_colors: availableColors,
-      },
-      borderColor: {
-        title: intl.formatMessage(messages.borderColor),
-        description: intl.formatMessage(messages.borderColorDescription),
-        type: 'color',
-        widget: 'style_simple_color',
-        available_colors: availableColors,
-      },
-      textColor: {
-        title: intl.formatMessage(messages.textColor),
-        description: intl.formatMessage(messages.textColorDescription),
-        type: 'color',
-        widget: 'style_simple_color',
-        available_colors: availableColors,
-      },
-      hoverBackgroundColor: {
-        title: intl.formatMessage(messages.hoverBackgroundColor),
-        description: intl.formatMessage(
-          messages.hoverBackgroundColorDescription,
-        ),
-        type: 'color',
-        widget: 'style_simple_color',
-        available_colors: availableColors,
-      },
-      hoverBorderColor: {
-        title: intl.formatMessage(messages.hoverBorderColor),
-        description: intl.formatMessage(messages.hoverBorderColorDescription),
-        type: 'color',
-        widget: 'style_simple_color',
-        available_colors: availableColors,
-      },
-      hoverTextColor: {
-        title: intl.formatMessage(messages.hoverTextColor),
-        description: intl.formatMessage(messages.hoverTextColorDescription),
-        type: 'color',
-        widget: 'style_simple_color',
-        available_colors: availableColors,
+      emphasis: {
+        title: intl.formatMessage(messages.emphasis),
+        description: intl.formatMessage(messages.emphasisDescription),
+        default: 'white-blue',
+        choices: getEmphasisChoices(intl),
       },
     },
     required: [],
