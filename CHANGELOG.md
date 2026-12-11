@@ -2,6 +2,13 @@
 
 All notable changes to `volto-cinematic-blocks` will be documented in this file.
 
+## [1.3.1] - 2026-12-11
+
+### Features & Fixes
+
+- **Pill Buttons Emphasis Presets & Dark Mode (`src/components/PillButtons/*`, `src/theme/main.less`):**
+  - Replaced custom style variants and color pickers with block-level and per-button emphasis presets and uniform spacing (retaining fallback support for legacy `gapX`/`gapY` values), hardened list and pill CSS selectors against theme overrides, and updated dark-mode secondary emphasis colors.
+
 ## [1.3.0] - 2026-12-08
 
 ### Features
